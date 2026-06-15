@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-height: 84px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink font-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid theme('colors.gold.400');
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Verification stamp / passport motif --- */
+
+.passport-card {
+  position: relative;
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 1px solid theme('colors.mist.200');
+  overflow: hidden;
+}
+
+/* Perforated edge between image and details, like a ticket/passport stub */
+.passport-perforation {
+  position: relative;
+  height: 0;
+  border-top: 1.5px dashed theme('colors.mist.300');
+}
+
+.passport-perforation::before,
+.passport-perforation::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: theme('colors.white');
+  box-shadow: 0 0 0 1.5px theme('colors.mist.200');
+}
+
+.passport-perforation::before {
+  left: -8px;
+}
+
+.passport-perforation::after {
+  right: -8px;
+}
+
+/* Verified stamp badge */
+.verify-stamp {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border: 1.5px solid theme('colors.gold.400');
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-ibm-plex-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: theme('colors.gold.600');
+  transform: rotate(-3deg);
+}
+
+/* Ledger-style number for stats / prices */
+.ledger-figure {
+  font-family: var(--font-ibm-plex-mono);
+  letter-spacing: -0.01em;
+}
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Section eyebrow label with ledger tick */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ibm-plex-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: theme('colors.navy.600');
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: block;
+  width: 1.5rem;
+  height: 1.5px;
+  background: theme('colors.gold.400');
+}
+
+/* Custom scrollbar for horizontal scroll regions */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: theme('colors.mist.300');
+  border-radius: 9999px;
+}
